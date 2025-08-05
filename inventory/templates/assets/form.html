@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  :root {
+    --primary: #4361ee;
+    --primary-dark: #3a0ca3;
+    --primary-light: #4895ef;
+    --secondary: #f72585;
+    --accent: #4cc9f0;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --gray: #6c757d;
+    --light-gray: #e9ecef;
+  }
+
+  body {
+    background-color: #f8f9fa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    color: var(--dark);
+  }
+
+  .form-container {
+    max-width: 600px;
+    background: white;
+    padding: 2.5rem;
+    margin: 2rem auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+  }
+
+  .form-header {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .form-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .form-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--primary), var(--accent));
+    border-radius: 3px;
+  }
+
+  .form-description {
+    color: var(--gray);
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  label {
+    display: block;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .required-field::after {
+    content: '*';
+    color: var(--secondary);
+    margin-left: 4px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+  }
+
+  .btn-submit {
+    display: block;
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    font-size: 1rem;
+    padding: 0.875rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 2rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-submit:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.25);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 1.5rem;
+    color: var(--gray);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    padding: 0.5rem;
+    border-radius: 6px;
+  }
+
+  .back-link:hover {
+    color: var(--primary-dark);
+    background-color: rgba(67, 97, 238, 0.05);
+  }
+
+  .back-link i {
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Floating label animation */
+  .form-group {
+    position: relative;
+  }
+
+  /* Error messages */
+  .error-message {
+    color: var(--secondary);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* Help text */
+  .help-text {
+    color: var(--gray);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .form-container {
+      padding: 1.5rem;
+      margin: 1rem;
+    }
+    
+    .form-header h2 {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<div class="form-container">
+  <div class="form-header">
+    <h2>{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un Asset</h2>
+    <p class="form-description">Veuillez remplir les informations requises ci-dessous</p>
+  </div>
+  
+  <form method="post">
+    {% csrf_token %}
+    
+    {% for field in form %}
+    <div class="form-group">
+      <label for="{{ field.id_for_label }}" class="{% if field.field.required %}required-field{% endif %}">
+        {{ field.label }}
+      </label>
+      {{ field }}
+      {% if field.help_text %}
+        <span class="help-text">{{ field.help_text }}</span>
+      {% endif %}
+      {% for error in field.errors %}
+        <span class="error-message">{{ error }}</span>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    
+    <button type="submit" class="btn-submit">
+      <i class="fas fa-save"></i> {% if form.instance.pk %}Mettre à jour{% else %}Créer{% endif %} l'Asset
+    </button>
+  </form>
+  
+  <a href="{% url 'asset_list' %}" class="back-link">
+    <i class="fas fa-arrow-left"></i> Retour à la liste
+  </a>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% endblock %}

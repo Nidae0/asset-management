@@ -1,0 +1,10 @@
+<p><strong>Assigné à :</strong>
+  {% if asset.assigned_to %}
+    <a href="{% url 'employee_detail' asset.assigned_to.id %}" style="color: blue; text-decoration: underline;">
+      {{ asset.assigned_to.nomComplet }}
+    </a>
+  {% else %}
+    Aucun
+  {% endif %}
+</p>
+<p>Test debug: {{ asset.assigned_to.id }}</p>

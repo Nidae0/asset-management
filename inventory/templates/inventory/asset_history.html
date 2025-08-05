@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  h2 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: bold;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    background-color: #3498db;
+    color: white;
+    padding: 12px;
+    text-align: left;
+  }
+
+  td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+
+  .btn-back {
+    margin-top: 20px;
+    padding: 10px 18px;
+    background-color: #34495e;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s ease;
+  }
+
+  .btn-back:hover {
+    background-color: #2c3e50;
+  }
+</style>
+
+<div class="container">
+  <h2>Historique de l'asset : {{ asset.name }}</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Employé</th>
+        <th>Date d'affectation</th>
+        <th>Date de retour</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for record in history %}
+        <tr>
+          <td>{{ record.employee.nomComplet }}</td>
+          <td>{{ record.date_assigned|date:"d/m/Y H:i" }}</td>
+          <td>
+            {% if record.returned_date %}
+              {{ record.returned_date|date:"d/m/Y H:i" }}
+            {% else %}
+              <em>Non retourné</em>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="3" style="text-align:center;"><em>Aucun historique trouvé pour cet asset.</em></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{% url 'asset_list' %}" class="btn-back">⬅ Retour à la liste des assets</a>
+</div>
+{% endblock %}

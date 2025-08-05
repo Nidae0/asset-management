@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  /* Employee Details CSS - Professional Design */
+  .dashboard-container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #333;
+  }
+
+  .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eaeaea;
+  }
+
+  .dashboard-title h1 {
+      font-size: 36px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin: 0;
+  }
+
+  .dashboard-title p {
+      font-size: 20px;
+      color: #7f8c8d;
+      margin: 5px 0 0 0;
+  }
+
+  /* Employee Info Section */
+  .employee-info-section {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+
+  .employee-info-section h2 {
+      font-size: 29px;
+      color: #34495e;
+      margin: 0 0 15px 0;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+  }
+
+  .employee-info-section h2:before {
+      content: "👤";
+      margin-right: 10px;
+      font-size: 20px;
+  }
+
+  .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 145px;
+  }
+
+  .info-item {
+      font-size: 18px;
+      color: #555;
+      margin: 8px 0;
+      line-height: 1.5;
+  }
+
+  .info-item strong {
+      color: #2c3e50;
+      font-weight: 500;
+      display: inline-block;
+      width: 120px;
+  }
+
+  /* Assets Section */
+  .assets-section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #eaeaea;
+  }
+
+  .assets-section h3 {
+      font-size: 29px;
+      color: #34495e;
+      margin: 0 0 20px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+  }
+
+  .assets-section h3:before {
+      content: "💻";
+      margin-right: 10px;
+      font-size: 18px;
+  }
+
+  .assets-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 15px;
+  }
+
+  .assets-list li {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 6px;
+      font-size: 15px;
+      color: #555;
+      border-left: 3px solid #3498db;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s ease;
+  }
+
+  .assets-list li:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+
+  .asset-status {
+      padding: 4px 6px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 500;
+      text-transform: capitalize;
+  }
+
+  .status-active {
+      background-color: #e3f7ec;
+      color: #2ecc71;
+  }
+
+  .status-inactive {
+      background-color: #fde8e8;
+      color: #e74c3c;
+  }
+
+  .status-maintenance {
+      background-color: #fff4e5;
+      color: #f39c12;
+  }
+
+  /* No assets message */
+  .no-assets {
+      color: #7f8c8d;
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      margin: 0;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+      .dashboard-container {
+          padding: 20px;
+          margin: 15px;
+      }
+      
+      .assets-list {
+          grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+          grid-template-columns: 1fr;
+      }
+  }
+</style>
+
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <div class="dashboard-title">
+      <h1>Détails de l'employé</h1>
+      <p>Informations personnelles et assets assignés</p>
+    </div>
+  </div>
+
+  <div class="employee-info-section">
+    <h2>{{ employee.nomComplet }}</h2>
+    <div class="info-grid">
+      <p class="info-item"><strong>Email :</strong> {{ employee.email }}</p>
+      <p class="info-item"><strong>Département :</strong> {{ employee.department }}</p>
+      {% if employee.position %}
+      <p class="info-item"><strong>Poste :</strong> {{ employee.position }}</p>
+      {% endif %}
+      {% if employee.date_joined %}
+      <p class="info-item"><strong>Date d'embauche :</strong> {{ employee.date_joined|date:"d/m/Y" }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="assets-section">
+    <h3>Assets assignés</h3>
+    {% if assets %}
+      <ul class="assets-list">
+        {% for asset in assets %}
+          <li>
+            <span>{{ asset.name }}</span>
+            <span class="asset-status status-{{ asset.status|lower }}">{{ asset.nom }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="no-assets">Aucun asset assigné à cet employé.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

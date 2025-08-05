@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  .assign-card {
+    max-width: 700px;
+    margin: 80px 300px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0px 12px 28px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .assign-card h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+  }
+
+  .assign-card label {
+    font-weight: bold;
+    color: #34495e;
+  }
+
+  .assign-card select,
+  .assign-card input,
+  .assign-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+
+  .assign-card button {
+    background-color: #3498db;
+    color: white;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    border: none;
+  }
+
+  .assign-card button:hover {
+    background-color: #2980b9;
+  }
+</style>
+
+<div class="assign-card">
+  <h2>Affecter un asset</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Confirmer l'affectation</button>
+  </form>
+</div>
+{% endblock %}

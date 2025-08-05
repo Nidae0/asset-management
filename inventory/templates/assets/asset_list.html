@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f3f4f6;
+  }  
+
+  .header-assets {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px 25px;
+    margin: 30px 20px 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .header-assets h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #111827;
+    margin: 0;
+  }
+
+  .btn-add-asset {
+    background-color: #3b82f6;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.3s;
+  }
+
+  .btn-add-asset:hover {
+    background-color: #2563eb;
+  }
+
+  .asset-table {
+    width: 95%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .asset-table th {
+    background-color: #3b82f6;
+    color: white;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .asset-table td {
+    padding: 12px;
+    text-align: center;
+    border-top: 1px solid #f1f1f1;
+  }
+
+  .btn-modifier {
+    background-color: #c7d2fe;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #1e3a8a;
+    margin-right: 6px;
+  }
+
+  .btn-supprimer {
+    background-color: #fecaca;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #991b1b;
+    margin-right: 6px;
+  }
+
+  .btn-historique {
+    background-color: #a5b4fc;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #3730a3;
+  }
+
+  .btn-modifier:hover {
+    background-color: #818cf8;
+    color: white;
+  }
+
+  .btn-supprimer:hover {
+    background-color: #f87171;
+    color: white;
+  }
+
+  .btn-historique:hover {
+    background-color: #6366f1;
+    color: white;
+  }
+
+  .status-available {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+
+  .status-inuse {
+    background-color: #e0f2fe;
+    color: #1e40af;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+
+  .status-damaged {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+</style>
+
+<!-- HEADER: Titre + Bouton -->
+<div class="header-assets">
+  <h2>Gestion des Assets</h2>
+  <a href="{% url 'add_asset' %}" class="btn-add-asset">
+    <i>+</i> Ajouter un asset
+  </a>
+</div>
+
+<!-- TABLE -->
+<table class="asset-table">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Type</th>
+      <th>Marque</th>
+      <th>Modèle</th>
+      <th>Date d'achat</th>
+      <th>Statut</th>
+      <th>Employé</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for asset in assets %}
+    <tr>
+      <td>{{ asset.nom }}</td>
+      <td>{{ asset.type }}</td>
+      <td>{{ asset.marque }}</td>
+      <td>{{ asset.modele }}</td>
+      <td>{{ asset.date_achat }}</td>
+      <td>
+        {% if asset.statut == 'Available' %}
+          <span class="status-available">Available</span>
+        {% elif asset.statut == 'In Use' %}
+          <span class="status-inuse">In Use</span>
+        {% else %}
+          <span class="status-damaged">Damaged</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if asset.employe %}
+          <span class="status-available">Voir Employé</span>
+        {% else %}
+          Non assigné
+        {% endif %}
+      </td>
+      <td>
+        <a href="{% url 'edit_asset' asset.id %}" class="btn-modifier">Modifier</a>
+        <a href="{% url 'delete_asset' asset.id %}" class="btn-supprimer">Supprimer</a>
+       <a href="{% url 'asset_history' asset.id %}" class="btn-historique">Historique</a>
+
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

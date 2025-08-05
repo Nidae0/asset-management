@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Détails de l'Asset</h2>
+
+  <p><strong>Nom:</strong> {{ asset.nom }}</p>
+  <p><strong>Type:</strong> {{ asset.type }}</p>
+  <p><strong>Marque:</strong> {{ asset.brand }}</p>
+  <p><strong>Modèle:</strong> {{ asset.model }}</p>
+  <p><strong>Date d'achat:</strong> {{ asset.purchase_date }}</p>
+  <p><strong>Status:</strong> {{ asset.status }}</p>
+  <p><strong>Note:</strong> {{ asset.note }}</p>
+
+  {% if asset.assigned_to %}
+    <p><strong>Assigné à :</strong>
+      <a href="{% url 'employee_detail' asset.assigned_to.id %}">
+        {{ asset.assigned_to.nomComplet }}
+      </a>
+    </p>
+  {% else %}
+    <p><strong>Assigné à :</strong> Aucun employé</p>
+  {% endif %}
+{% endblock %}

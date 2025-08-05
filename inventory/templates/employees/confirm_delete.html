@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  :root {
+    --danger-color: #dc3545;
+    --danger-dark: #c82333;
+    --danger-light: #f8d7da;
+    --danger-border: #f5c6cb;
+    --text-dark: #212529;
+    --text-medium: #495057;
+    --border-color: #dee2e6;
+    --gray-light: #f8f9fa;
+    --gray-medium: #e9ecef;
+  }
+
+  .confirmation-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 20px;
+  }
+
+  .confirmation-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .confirmation-header {
+    padding: 25px;
+    background-color: var(--danger-light);
+    border-bottom: 1px solid var(--danger-border);
+    text-align: center;
+  }
+
+  .confirmation-header h2 {
+    margin: 0;
+    color: var(--danger-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .confirmation-header svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--danger-dark);
+  }
+
+  .confirmation-body {
+    padding: 30px;
+    text-align: center;
+  }
+
+  .confirmation-message {
+    font-size: 1.1rem;
+    color: var(--text-medium);
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+
+  .confirmation-message strong {
+    color: var(--danger-dark);
+    font-weight: 600;
+  }
+
+  .confirmation-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+  }
+
+  .btn-danger:hover {
+    background-color: var(--danger-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+  }
+
+  .btn-secondary {
+    background-color: var(--gray-medium);
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--gray-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+  }
+
+  @media (max-width: 576px) {
+    .confirmation-card {
+      border-radius: 10px;
+    }
+    
+    .confirmation-header {
+      padding: 20px;
+    }
+    
+    .confirmation-body {
+      padding: 20px;
+    }
+    
+    .confirmation-actions {
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="confirmation-container">
+  <div class="confirmation-card">
+    <div class="confirmation-header">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          <line x1="10" y1="11" x2="10" y2="17"/>
+          <line x1="14" y1="11" x2="14" y2="17"/>
+        </svg>
+        Confirmation de suppression
+      </h2>
+    </div>
+    
+    <div class="confirmation-body">
+      <p class="confirmation-message">
+        Êtes-vous certain de vouloir supprimer définitivement l'employé <strong>{{ employee.nomComplet }}</strong> ?
+        <br><br>
+        Cette action est irréversible et supprimera toutes les données associées.
+      </p>
+      
+      <form method="post">
+        {% csrf_token %}
+        <div class="confirmation-actions">
+          <button type="submit" class="btn btn-danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16"/>
+            </svg>
+            Confirmer la suppression
+          </button>
+          <a href="{% url 'employee_list' %}" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Annuler
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2>Historique de l'asset: {{ asset.name }}</h2>
+
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Employé</th>
+        <th>Date d'affectation</th>
+        <th>Date de retour</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for record in history %}
+        <tr>
+          <td>{{ record.employee.nomComplet }}</td>
+          <td>{{ record.assigned_date }}</td>
+          <td>{{ record.returned_date|default:"N/A" }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="3">Aucun historique trouvé pour cet asset.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{% url 'asset_list' %}" class="btn btn-secondary mt-3">⬅ Retour aux assets</a>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Assets de {{ employee.nomComplet }}</h2>
+
+  {% if assets %}
+    <ul>
+      {% for asset in assets %}
+        <li>{{ asset.nom }} - {{ asset.type }} - {{ asset.status }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Pas d'assets assignés à cet employé.</p>
+  {% endif %}
+
+  <a href="{% url 'employee_list' %}">Retour à la liste des employés</a>
+{% endblock %}
